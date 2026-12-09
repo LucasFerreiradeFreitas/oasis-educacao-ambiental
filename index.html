@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oásis Educação Ambiental | Conectando Pessoas e Natureza</title>
+  <meta name="description" content="Oásis Educação Ambiental: vivências ecológicas no Sítio Banguê e visitação educativa em escolas e projetos com atividades lúdicas e aulas práticas." />
+
+  <!-- Favicon com a logo oficial -->
+  <link rel="icon" type="image/png" href="./imgs/logo-oasis.png" />
+
+  <!-- Fontes modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos separada -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand brand-logo-wrap" aria-label="Oásis Educação Ambiental - Início">
+        <img src="./imgs/logo-oasis.png" alt="Logo Oásis Educação Ambiental" class="brand-logo header-logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#atividades" class="nav-link">Atividades</a></li>
+          <li><a href="#projetos" class="nav-link">Projetos</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-accent btn-sm js-open-budget">
+          Agendar Visita
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu mobile" aria-hidden="true">
+    <div class="drawer-header">
+      <a href="#inicio" class="brand brand-logo-wrap drawer-link" aria-label="Oásis Educação Ambiental - Início">
+        <img src="logo-oasis.png" alt="Logo Oásis Educação Ambiental" class="brand-logo drawer-logo" />
+      </a>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar menu">
+        &times;
+      </button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="#inicio" class="drawer-link">Início</a></li>
+      <li><a href="#sobre" class="drawer-link">Sobre</a></li>
+      <li><a href="#atividades" class="drawer-link">Atividades</a></li>
+      <li><a href="#projetos" class="drawer-link">Projetos</a></li>
+      <li><a href="#contato" class="drawer-link">Contato</a></li>
+    </ul>
+    <button type="button" class="btn btn-accent drawer-cta js-open-budget">
+      Solicitar Orçamento
+    </button>
+  </aside>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <span class="hero-badge">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M16.9 3.1C11.1 3.3 6.2 7.2 5.2 13.8l-2 2a1 1 0 1 0 1.4 1.4l2-2c6.6-1 10.5-5.9 10.3-12.1Z" />
+            </svg>
+            Desde 2018 • Educação Ambiental na Prática
+          </span>
+          <h1>
+            Educação Ambiental que
+            <span class="highlight">desperta o cuidado</span>
+            com a Natureza
+          </h1>
+          <p>
+            Unimos brincadeiras, ciência e vivências reais para formar uma geração
+            mais consciente. Realizamos atividades em parceria com o
+            <strong>Sítio Banguê</strong> e levamos nossa equipe itinerante até
+            <strong>escolas e projetos</strong>.
+          </p>
+          <div class="hero-buttons">
+            <a href="#sobre" class="btn btn-accent">
+              Conheça nosso projeto
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#projetos" class="btn btn-ghost">Onde atuamos</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divisória Orgânica em Camadas (Hero -> Atividades) -->
+      <div class="wave-divider wave-hero" aria-hidden="true">
+        <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+          <path class="wave-layer-back" d="M0,64 C240,130 480,10 720,74 C960,138 1200,32 1440,86 L1440,150 L0,150 Z" />
+          <path class="wave-layer-front" d="M0,96 C260,36 520,136 820,86 C1080,44 1280,102 1440,70 L1440,150 L0,150 Z" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== ATIVIDADES (4 CARDS SOBREPOSTOS) ==================== -->
+    <section class="activities-section" id="atividades">
+      <div class="container">
+        <div class="activities-grid">
+          <!-- Card 1 -->
+          <article class="activity-card reveal" data-activity="trilhas">
+            <div class="activity-img-wrap">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Trilha ecológica em floresta iluminada pelo sol" loading="lazy" />
+              <span class="activity-tag">Sítio Banguê</span>
+            </div>
+            <div class="activity-body">
+              <h3>Trilhas Ecológicas</h3>
+              <p>
+                Caminhadas guiadas na Mata Atlântica em nosso espaço parceiro Sítio Banguê,
+                explorando flora, solo e nascentes.
+              </p>
+              <button type="button" class="card-action js-activity-detail" data-activity="trilhas">
+                <span class="icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                </span>
+                <span>Ver detalhes</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="activity-card reveal" data-activity="oficinas">
+            <div class="activity-img-wrap">
+              <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=80" alt="Mãos plantando mudas em oficina ambiental" loading="lazy" />
+              <span class="activity-tag">Sítio &amp; Escolas</span>
+            </div>
+            <div class="activity-body">
+              <h3>Oficinas Ambientais</h3>
+              <p>
+                Plantio de mudas em vasinhos, reaproveitamento de materiais e consumo
+                consciente com a mão na terra.
+              </p>
+              <button type="button" class="card-action js-activity-detail" data-activity="oficinas">
+                <span class="icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22V11" stroke-linecap="round" />
+                    <path d="M12 13C12 8.5 8.5 5.5 4 5.5c0 4.5 3.5 7.5 8 7.5Z" />
+                    <path d="M12 11c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z" />
+                  </svg>
+                </span>
+                <span>Ver detalhes</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="activity-card reveal" data-activity="animais">
+            <div class="activity-img-wrap">
+              <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80" alt="Ave tropical colorida representando a educação sobre fauna" loading="lazy" />
+              <span class="activity-tag">Fauna &amp; Ética</span>
+            </div>
+            <div class="activity-body">
+              <h3>Contato com a Fauna</h3>
+              <p>
+                Aulas práticas sobre biodiversidade, preservação e respeito aos animais,
+                seguindo a Resolução nº 489/2018.
+              </p>
+              <button type="button" class="card-action js-activity-detail" data-activity="animais">
+                <span class="icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 7h.01M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Ver detalhes</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="activity-card reveal" data-activity="sustentavel">
+            <div class="activity-img-wrap">
+              <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80" alt="Criança sorrindo ao ar livre em atividade educativa sustentável" loading="lazy" />
+              <span class="activity-tag">Aprendendo Brincando</span>
+            </div>
+            <div class="activity-body">
+              <h3>Educação Sustentável</h3>
+              <p>
+                Tabuleiro Humano, Corrida de Saco Sustentável e Argolas ao Alvo que
+                ensinam reciclagem e cidadania brincando.
+              </p>
+              <button type="button" class="card-action js-activity-detail" data-activity="sustentavel">
+                <span class="icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" stroke-linecap="round" />
+                    <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.78 1.78 0 0 0 0-1.78l-2.9-5" stroke-linecap="round" />
+                    <path d="m14 6-1.2-2.1a1.8 1.8 0 0 0-3.1 0L6.8 8.9" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>Ver detalhes</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOBRE O PROJETO (3 COLUNAS) ==================== -->
+    <section class="about-section" id="sobre">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Quem Somos</span>
+          <h2>Sobre o Projeto Oásis</h2>
+          <span class="title-accent" aria-hidden="true"></span>
+        </div>
+
+        <div class="about-grid">
+          <!-- Bloco Lateral Esquerdo -->
+          <div class="about-column reveal">
+            <div class="about-feature">
+              <span class="feature-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a7 7 0 0 1 7 7c0 3.2-2 5.4-3.5 7.2-.6.8-1 1.8-1 2.8h-5c0-1-.4-2-1-2.8C7 14.4 5 12.2 5 9a7 7 0 0 1 7-7Z" />
+                  <path d="M9.5 22h5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Nossa História e Idealização</h3>
+            </div>
+            <p>
+              Criado em <strong>2018</strong> pelo biólogo e professor
+              <strong>Ivson Lima</strong> — formado em Licenciatura em Ciências Biológicas
+              pela <strong>UFRPE</strong> e pós-graduando em Educação Ambiental e
+              Desenvolvimento Sustentável pela FAVENI — o Oásis nasceu para aproximar
+              crianças, jovens e comunidades do cuidado real com o planeta.
+            </p>
+            <p>
+              Contamos com monitores capacitados regularmente para conduzir aulas
+              práticas seguras, envolventes e com embasamento científico.
+            </p>
+            <button type="button" class="btn btn-accent btn-sm js-open-budget">
+              Falar com a Equipe
+            </button>
+          </div>
+
+          <!-- Fotografia Central -->
+          <div class="about-media reveal">
+            <figure class="about-photo-card">
+              <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80" alt="Experiência de educação ambiental na natureza com plantio de muda" loading="lazy" />
+              <figcaption>
+                <strong>Aprendendo Brincando</strong> — vivências práticas que criam memória afetiva com a natureza.
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Bloco Lateral Direito -->
+          <div class="about-column reveal">
+            <div class="about-feature">
+              <span class="feature-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z" />
+                  <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Metodologia e Compromisso</h3>
+            </div>
+            <p>
+              Todas as nossas ações seguem os princípios da
+              <strong>Lei nº 9.795/1999</strong> (Política Nacional de Educação Ambiental)
+              e o manejo ético previsto na <strong>Resolução nº 489/2018</strong>.
+            </p>
+            <p>
+              Utilizamos diagnóstico pré-gincana, materiais ecológicos e dinâmicas
+              participativas para transformar teoria em atitude sustentável no dia a dia
+              escolar e familiar.
+            </p>
+            <a href="#projetos" class="btn btn-outline btn-sm">
+              Conhecer Formatos
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJETOS E FORMATOS DE ATUAÇÃO ==================== -->
+    <section class="projects-section" id="projetos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Onde Atuamos</span>
+          <h2>Parceria Exclusiva e Visitação Itinerante</h2>
+          <p class="section-subtitle">
+            O Oásis não é um espaço fixo: realizamos vivências de imersão no nosso
+            parceiro <strong>Sítio Banguê</strong> e levamos nossa estrutura completa
+            para <strong>escolas e projetos</strong>.
+          </p>
+          <span class="title-accent" aria-hidden="true"></span>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Card 1: Sítio Banguê -->
+          <article class="project-card reveal">
+            <div class="project-media">
+              <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Área verde preservada representando o Sítio Banguê" loading="lazy" />
+              <span class="project-pill">Espaço Parceiro</span>
+            </div>
+            <div class="project-content">
+              <h3>Parceria Sítio Banguê</h3>
+              <p class="project-meta">Estrada de Aldeia, km 3,5 — Pernambuco</p>
+              <p>
+                Nosso único espaço parceiro para imersão completa na natureza. Ideal para
+                excursões escolares e grupos que buscam trilhas ecológicas, aulas de campo
+                em Mata Atlântica e atividades lúdicas ao ar livre.
+              </p>
+              <ul class="project-highlights">
+                <li>Trilhas guiadas por biólogos e monitores</li>
+                <li>Oficinas de plantio e contato direto com a natureza</li>
+                <li>Roteiros adaptados por faixa etária</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-sm js-open-budget" data-preset="Vivência no Sítio Banguê">
+                Agendar no Sítio Banguê
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Visitação em Escolas -->
+          <article class="project-card reveal">
+            <div class="project-media">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Estudantes participando de atividade educativa na escola" loading="lazy" />
+              <span class="project-pill">Itinerante</span>
+            </div>
+            <div class="project-content">
+              <h3>Visitação em Escolas</h3>
+              <p class="project-meta">Educação Infantil, Fundamental e Médio</p>
+              <p>
+                Levamos o Oásis até o pátio ou sala de aula da sua instituição, com
+                oficinas práticas, pesquisa pré-gincana, palestras interativas e jogos
+                ambientais alinhados ao currículo pedagógico.
+              </p>
+              <ul class="project-highlights">
+                <li>Tabuleiro Humano, Argolas ao Alvo e Corrida Sustentável</li>
+                <li>Oficinas de reciclagem, plástico e consumo consciente</li>
+                <li>Formação e engajamento de toda a comunidade escolar</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-sm js-open-budget" data-preset="Visitação em Escola">
+                Levar para Minha Escola
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Projetos e Eventos -->
+          <article class="project-card reveal">
+            <div class="project-media">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Grupo reunido ao ar livre em projeto comunitário ambiental" loading="lazy" />
+              <span class="project-pill">Sob Medida</span>
+            </div>
+            <div class="project-content">
+              <h3>Projetos e Ações Educativas</h3>
+              <p class="project-meta">ONGs, Empresas, Condomínios e Eventos</p>
+              <p>
+                Desenvolvemos programações personalizadas para semanas do meio ambiente,
+                projetos sociais, colônias de férias e eventos corporativos focados em
+                sustentabilidade e responsabilidade socioambiental.
+              </p>
+              <ul class="project-highlights">
+                <li>Diagnóstico ambiental e roteiro customizado</li>
+                <li>Equipe própria com materiais ecológicos inclusos</li>
+                <li>Atividades integradoras para crianças e famílias</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-sm js-open-budget" data-preset="Projeto ou Evento Personalizado">
+                Solicitar Proposta
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ COM ONDAS ORGÂNICAS ==================== -->
+  <footer class="site-footer" id="contato">
+    <div class="wave-divider wave-footer" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path class="footer-wave-1" d="M0,48 C280,128 560,12 880,76 C1120,124 1300,60 1440,38 L1440,160 L0,160 Z" />
+        <path class="footer-wave-2" d="M0,88 C320,24 620,140 960,82 C1180,44 1330,78 1440,94 L1440,160 L0,160 Z" />
+        <path class="footer-wave-3" d="M0,116 C360,72 720,152 1080,98 C1260,72 1360,96 1440,112 L1440,160 L0,160 Z" />
+      </svg>
+    </div>
+
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand brand-logo-wrap footer-logo-wrap" aria-label="Oásis Educação Ambiental - Início">
+            <img src="./imgs/logo-oasis.png" alt="Logo Oásis Educação Ambiental" class="brand-logo footer-logo" />
+          </a>
+          <p>
+            Educação ambiental prática, lúdica e transformadora em parceria com o
+            Sítio Banguê e em visitações para escolas e projetos.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre o Projeto</a></li>
+            <li><a href="#atividades">Atividades</a></li>
+            <li><a href="#projetos">Onde Atuamos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Formatos</h4>
+          <ul>
+            <li><a href="#projetos">Parceria Sítio Banguê</a></li>
+            <li><a href="#projetos">Visitação em Escolas</a></li>
+            <li><a href="#projetos">Projetos Personalizados</a></li>
+            <li><a href="#atividades">Oficinas &amp; Gincanas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato e Orçamentos</h4>
+          <ul class="contact-list">
+            <li>
+              <a href="https://wa.me/5581993598095" target="_blank" rel="noopener noreferrer">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9l-5.05.9" />
+                  <path d="M9 10a.5.5 0 0 0 1 0v-1a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                </svg>
+                <span>(81) 99359-8095</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:oasis.educacao.ambiental@gmail.com">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>oasis.educacao.ambiental@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/oasis.educacao.ambiental" target="_blank" rel="noopener noreferrer">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>@oasis.educacao.ambiental</span>
+              </a>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-accent btn-sm footer-cta js-open-budget">
+            Pedir Orçamento
+          </button>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; <span id="current-year"></span> Oásis Educação Ambiental. Todos os direitos reservados.</p>
+        <p>Pernambuco, Brasil</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE DETALHES DA ATIVIDADE ==================== -->
+  <div class="modal" id="activity-modal" role="dialog" aria-modal="true" aria-labelledby="activity-modal-title" hidden>
+    <div class="modal-backdrop js-close-modal"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close js-close-modal" aria-label="Fechar janela">&times;</button>
+      <span class="modal-tag" id="activity-modal-tag"></span>
+      <h3 id="activity-modal-title"></h3>
+      <p id="activity-modal-desc"></p>
+      <ul class="modal-list" id="activity-modal-list"></ul>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-accent js-modal-to-budget" id="activity-modal-cta">
+          Solicitar Orçamento desta Atividade
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE ORÇAMENTO / AGENDAMENTO ==================== -->
+  <div class="modal" id="budget-modal" role="dialog" aria-modal="true" aria-labelledby="budget-modal-title" hidden>
+    <div class="modal-backdrop js-close-modal"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close js-close-modal" aria-label="Fechar janela">&times;</button>
+      <span class="modal-tag">Orçamento Rápido</span>
+      <h3 id="budget-modal-title">Agende uma Vivência com o Oásis</h3>
+      <p>Preencha os dados abaixo para enviar sua solicitação diretamente para nosso WhatsApp.</p>
+
+      <form class="budget-form" id="budget-form">
+        <div class="form-group">
+          <label for="input-name">Seu nome</label>
+          <input type="text" id="input-name" name="name" placeholder="Ex.: Maria Silva" required />
+        </div>
+
+        <div class="form-group">
+          <label for="input-org">Escola, projeto ou instituição</label>
+          <input type="text" id="input-org" name="org" placeholder="Ex.: Escola Bosque Verde" required />
+        </div>
+
+        <div class="form-group">
+          <label for="input-format">Formato desejado</label>
+          <select id="input-format" name="format" required>
+            <option value="Vivência no Sítio Banguê">Vivência no Sítio Banguê</option>
+            <option value="Visitação em Escola">Visitação em Escola</option>
+            <option value="Projeto ou Evento Personalizado">Projeto ou Evento Personalizado</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="input-message">Detalhes (número de participantes, data prevista)</label>
+          <textarea id="input-message" name="message" rows="3" placeholder="Conte um pouco sobre a turma ou projeto..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Enviar pelo WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script separado -->
+  <script src="script.js"></script>
+</body>
+
+</html>
