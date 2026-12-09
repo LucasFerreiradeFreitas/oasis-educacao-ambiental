@@ -1,6 +1,6 @@
 /* =========================================================
    OÁSIS EDUCAÇÃO AMBIENTAL — INTERATIVIDADE (ES6+)
-   Integrado ao Supabase para o Blog & Diário de Bordo
+   Integrado ao Supabase com suporte a texto rico (HTML seguro)
    ========================================================= */
 
 const WHATSAPP_NUMBER = "5581993598095";
@@ -100,6 +100,100 @@ const escapeHtml = (str = "") =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+
+/* ---------- Sanitizador seguro para HTML do Blog ---------- */
+const ALLOWED_TAGS = new Set([
+  "P",
+  "BR",
+  "STRONG",
+  "B",
+  "EM",
+  "I",
+  "U",
+  "H2",
+  "H3",
+  "UL",
+  "OL",
+  "LI",
+  "BLOCKQUOTE",
+  "A",
+]);
+
+const sanitizeRichHtml = (rawContent = "") => {
+  const trimmed = String(rawContent).trim();
+  if (!trimmed) return "";
+
+  const isHtml = /<(p|h1|h2|h3|ul|ol|blockquote|strong|b|em|i|u|br|div)/i.test(
+    trimmed,
+  );
+
+  // Compatibilidade com textos antigos sem HTML (incluindo # e ##)
+  if (!isHtml) {
+    return trimmed
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        if (line.startsWith("### ")) return `<h3>${escapeHtml(line.slice(4))}</h3>`;
+        if (line.startsWith("## ")) return `<h3>${escapeHtml(line.slice(3))}</h3>`;
+        if (line.startsWith("# ")) return `<h2>${escapeHtml(line.slice(2))}</h2>`;
+        return `<p>${escapeHtml(line)}</p>`;
+      })
+      .join("");
+  }
+
+  const doc = new DOMParser().parseFromString(trimmed, "text/html");
+
+  const cleanNode = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return document.createTextNode(node.textContent);
+    }
+
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+      return document.createDocumentFragment();
+    }
+
+    const tag = node.tagName.toUpperCase();
+
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME") {
+      return document.createDocumentFragment();
+    }
+
+    const mappedTag = tag === "H1" ? "H2" : tag;
+
+    if (!ALLOWED_TAGS.has(mappedTag)) {
+      const fragment = document.createDocumentFragment();
+      Array.from(node.childNodes).forEach((child) => {
+        fragment.appendChild(cleanNode(child));
+      });
+      return fragment;
+    }
+
+    const cleanEl = document.createElement(mappedTag.toLowerCase());
+
+    if (mappedTag === "A") {
+      const href = node.getAttribute("href") || "";
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(href)) {
+        cleanEl.setAttribute("href", href);
+        cleanEl.setAttribute("target", "_blank");
+        cleanEl.setAttribute("rel", "noopener noreferrer");
+      }
+    }
+
+    Array.from(node.childNodes).forEach((child) => {
+      cleanEl.appendChild(cleanNode(child));
+    });
+
+    return cleanEl;
+  };
+
+  const container = document.createElement("div");
+  Array.from(doc.body.childNodes).forEach((child) => {
+    container.appendChild(cleanNode(child));
+  });
+
+  return container.innerHTML;
+};
 
 /* ---------- Ano automático no rodapé ---------- */
 if (currentYearEl) {
@@ -201,10 +295,7 @@ const normalizeSupabasePost = (row) => ({
   excerpt: row.excerpt,
   image: row.image_url || DEFAULT_COVER,
   imageAlt: row.title,
-  content: String(row.content || "")
-    .split(/\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean),
+  contentHtml: sanitizeRichHtml(row.content || ""),
 });
 
 const openBlogPost = (postId) => {
@@ -217,9 +308,7 @@ const openBlogPost = (postId) => {
   blogModalDate.textContent = post.date;
   blogModalTitle.textContent = post.title;
   blogModalAuthor.textContent = `Por ${post.author}`;
-  blogModalBody.innerHTML = post.content
-    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-    .join("");
+  blogModalBody.innerHTML = post.contentHtml;
 
   openModal(blogModal);
 };
@@ -259,7 +348,8 @@ const renderBlogPosts = (filter = activeFilter) => {
       : blogPosts.filter((post) => post.category === filter);
 
   if (filtered.length === 0) {
-    const label = filter === "artigo" ? "Artigos & Dicas" : "Diário de Bordo";
+    const label =
+      filter === "artigo" ? "Artigos & Dicas" : "Diário de Bordo";
     renderEmptyState(
       `Ainda não há publicações em ${label}`,
       "Novos conteúdos desta categoria serão adicionados em breve pela nossa equipe.",

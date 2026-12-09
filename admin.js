@@ -1,5 +1,5 @@
 /* =========================================================
-   PAINEL ADMIN — LÓGICA SUPABASE (AUTH + BANCO + STORAGE)
+   PAINEL ADMIN — LÓGICA SUPABASE + EDITOR RICO (QUILL)
    ========================================================= */
 
 const supabaseClient = window.supabaseClient;
@@ -32,7 +32,6 @@ const postImageUrl = document.getElementById("post-image-url");
 const imagePreviewWrap = document.getElementById("image-preview-wrap");
 const imagePreview = document.getElementById("image-preview");
 const postExcerpt = document.getElementById("post-excerpt");
-const postContent = document.getElementById("post-content");
 const postFeedback = document.getElementById("post-feedback");
 const savePostBtn = document.getElementById("save-post-btn");
 
@@ -40,6 +39,22 @@ const adminPostsList = document.getElementById("admin-posts-list");
 const postsCountEl = document.getElementById("posts-count");
 
 let cachedPosts = [];
+
+/* ---------- Inicialização do Editor de Texto Rico (Quill) ---------- */
+const quill = new Quill("#post-editor", {
+  theme: "snow",
+  placeholder:
+    "Escreva o conteúdo completo aqui. Selecione palavras para deixar em negrito, itálico, sublinhado ou aplicar títulos...",
+  modules: {
+    toolbar: [
+      [{ header: [2, 3, false] }],
+      ["bold", "italic", "underline"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["blockquote", "link"],
+      ["clean"],
+    ],
+  },
+});
 
 /* ---------- Utilitários ---------- */
 const showFeedback = (el, message, type = "error") => {
@@ -73,11 +88,33 @@ const escapeHtml = (str = "") =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+const plainTextToHtml = (rawText = "") => {
+  const trimmed = rawText.trim();
+  if (!trimmed) return "";
+
+  if (/<(p|h1|h2|h3|ul|ol|blockquote|strong|em|u|br)/i.test(trimmed)) {
+    return trimmed;
+  }
+
+  return trimmed
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      if (line.startsWith("### ")) return `<h3>${escapeHtml(line.slice(4))}</h3>`;
+      if (line.startsWith("## ")) return `<h2>${escapeHtml(line.slice(3))}</h2>`;
+      if (line.startsWith("# ")) return `<h2>${escapeHtml(line.slice(2))}</h2>`;
+      return `<p>${escapeHtml(line)}</p>`;
+    })
+    .join("");
+};
+
 const resetPostForm = () => {
   postForm.reset();
   postIdInput.value = "";
   postDate.value = getDefaultMonthYear();
   postAuthor.value = "Equipe de Monitores Oásis";
+  quill.setContents([]);
   formHeading.textContent = "Nova Publicação";
   savePostBtn.textContent = "Publicar no Site";
   cancelEditBtn.hidden = true;
@@ -196,7 +233,9 @@ const startEditPost = (id) => {
   postImageUrl.value = post.image_url || "";
   postImageFile.value = "";
   postExcerpt.value = post.excerpt;
-  postContent.value = post.content;
+
+  quill.setContents([]);
+  quill.clipboard.dangerouslyPasteHTML(plainTextToHtml(post.content || ""));
 
   if (post.image_url) {
     imagePreview.src = post.image_url;
@@ -239,6 +278,13 @@ postForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   hideFeedback(postFeedback);
 
+  const plainContent = quill.getText().trim();
+  if (!plainContent) {
+    showFeedback(postFeedback, "Escreva o texto completo da publicação antes de salvar.", "error");
+    quill.focus();
+    return;
+  }
+
   const editingId = postIdInput.value;
   savePostBtn.disabled = true;
   savePostBtn.textContent = editingId ? "Salvando..." : "Publicando...";
@@ -251,6 +297,11 @@ postForm.addEventListener("submit", async (event) => {
       finalImageUrl = await uploadCoverImage(selectedFile);
     }
 
+    const htmlContent =
+      typeof quill.getSemanticHTML === "function"
+        ? quill.getSemanticHTML()
+        : quill.root.innerHTML;
+
     const payload = {
       category: postCategory.value,
       date_label: postDate.value.trim(),
@@ -258,7 +309,7 @@ postForm.addEventListener("submit", async (event) => {
       author: postAuthor.value.trim(),
       image_url: finalImageUrl,
       excerpt: postExcerpt.value.trim(),
-      content: postContent.value.trim(),
+      content: htmlContent,
     };
 
     const query = editingId

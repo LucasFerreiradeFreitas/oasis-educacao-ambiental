@@ -336,6 +336,81 @@ a {
   color: var(--text-muted);
 }
 
+/* ==================== EDITOR DE TEXTO RICO (QUILL) ==================== */
+.editor-wrapper {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid rgba(23, 79, 40, 0.22);
+  background: var(--white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.editor-wrapper:focus-within {
+  border-color: var(--nature);
+  box-shadow: 0 0 0 3px rgba(54, 140, 54, 0.16);
+}
+
+.editor-wrapper .ql-toolbar.ql-snow {
+  border: none;
+  border-bottom: 1px solid rgba(23, 79, 40, 0.14);
+  background: rgba(182, 204, 121, 0.18);
+  font-family: "Nunito", system-ui, sans-serif;
+  padding: 0.55rem 0.75rem;
+}
+
+.editor-wrapper .ql-container.ql-snow {
+  border: none;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.editor-wrapper .ql-editor {
+  min-height: 240px;
+  line-height: 1.65;
+  padding: 0.9rem 1rem;
+}
+
+.editor-wrapper .ql-editor.ql-blank::before {
+  color: #8a9b8e;
+  font-style: normal;
+}
+
+.editor-wrapper .ql-editor h2,
+.editor-wrapper .ql-editor h3 {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--forest);
+  margin: 0.9rem 0 0.4rem;
+}
+
+.editor-wrapper .ql-snow .ql-stroke {
+  stroke: var(--forest);
+}
+
+.editor-wrapper .ql-snow .ql-fill {
+  fill: var(--forest);
+}
+
+.editor-wrapper .ql-snow .ql-picker {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.editor-wrapper .ql-snow.ql-toolbar button:hover .ql-stroke,
+.editor-wrapper .ql-snow.ql-toolbar button.ql-active .ql-stroke {
+  stroke: var(--nature);
+}
+
+.editor-wrapper .ql-snow.ql-toolbar button:hover .ql-fill,
+.editor-wrapper .ql-snow.ql-toolbar button.ql-active .ql-fill {
+  fill: var(--nature);
+}
+
+.editor-wrapper .ql-snow.ql-toolbar button.ql-active {
+  background: rgba(54, 140, 54, 0.14);
+  border-radius: 6px;
+}
+
 .image-preview-wrap {
   margin-top: 0.5rem;
   border-radius: var(--radius-sm);
