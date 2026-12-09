@@ -89,10 +89,12 @@ const escapeHtml = (str = "") =>
     .replaceAll('"', "&quot;");
 
 const plainTextToHtml = (rawText = "") => {
-  const trimmed = rawText.trim();
+  const trimmed = rawText.replace(/&nbsp;|\u00A0/g, " ").trim();
   if (!trimmed) return "";
 
-  if (/<(p|h1|h2|h3|ul|ol|blockquote|strong|em|u|br)/i.test(trimmed)) {
+  if (
+    /<(p|h1|h2|h3|ul|ol|blockquote|strong|b|em|i|u|br|div)[\s>]/i.test(trimmed)
+  ) {
     return trimmed;
   }
 
@@ -101,8 +103,10 @@ const plainTextToHtml = (rawText = "") => {
     .map((line) => line.trim())
     .filter(Boolean)
     .map((line) => {
-      if (line.startsWith("### ")) return `<h3>${escapeHtml(line.slice(4))}</h3>`;
-      if (line.startsWith("## ")) return `<h2>${escapeHtml(line.slice(3))}</h2>`;
+      if (line.startsWith("### "))
+        return `<h3>${escapeHtml(line.slice(4))}</h3>`;
+      if (line.startsWith("## "))
+        return `<h2>${escapeHtml(line.slice(3))}</h2>`;
       if (line.startsWith("# ")) return `<h2>${escapeHtml(line.slice(2))}</h2>`;
       return `<p>${escapeHtml(line)}</p>`;
     })
@@ -280,7 +284,11 @@ postForm.addEventListener("submit", async (event) => {
 
   const plainContent = quill.getText().trim();
   if (!plainContent) {
-    showFeedback(postFeedback, "Escreva o texto completo da publicação antes de salvar.", "error");
+    showFeedback(
+      postFeedback,
+      "Escreva o texto completo da publicação antes de salvar.",
+      "error",
+    );
     quill.focus();
     return;
   }
@@ -297,10 +305,12 @@ postForm.addEventListener("submit", async (event) => {
       finalImageUrl = await uploadCoverImage(selectedFile);
     }
 
-    const htmlContent =
+    const rawHtml =
       typeof quill.getSemanticHTML === "function"
         ? quill.getSemanticHTML()
         : quill.root.innerHTML;
+
+    const htmlContent = rawHtml.replace(/&nbsp;|\u00A0/g, " ");
 
     const payload = {
       category: postCategory.value,

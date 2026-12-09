@@ -120,12 +120,13 @@ const ALLOWED_TAGS = new Set([
 ]);
 
 const sanitizeRichHtml = (rawContent = "") => {
-  const trimmed = String(rawContent).trim();
+  const trimmed = String(rawContent)
+    .replace(/&nbsp;|\u00A0/g, " ")
+    .trim();
   if (!trimmed) return "";
 
-  const isHtml = /<(p|h1|h2|h3|ul|ol|blockquote|strong|b|em|i|u|br|div)/i.test(
-    trimmed,
-  );
+  const isHtml =
+    /<(p|h1|h2|h3|ul|ol|blockquote|strong|b|em|i|u|br|div)[\s>]/i.test(trimmed);
 
   // Compatibilidade com textos antigos sem HTML (incluindo # e ##)
   if (!isHtml) {
@@ -134,9 +135,12 @@ const sanitizeRichHtml = (rawContent = "") => {
       .map((line) => line.trim())
       .filter(Boolean)
       .map((line) => {
-        if (line.startsWith("### ")) return `<h3>${escapeHtml(line.slice(4))}</h3>`;
-        if (line.startsWith("## ")) return `<h3>${escapeHtml(line.slice(3))}</h3>`;
-        if (line.startsWith("# ")) return `<h2>${escapeHtml(line.slice(2))}</h2>`;
+        if (line.startsWith("### "))
+          return `<h3>${escapeHtml(line.slice(4))}</h3>`;
+        if (line.startsWith("## "))
+          return `<h3>${escapeHtml(line.slice(3))}</h3>`;
+        if (line.startsWith("# "))
+          return `<h2>${escapeHtml(line.slice(2))}</h2>`;
         return `<p>${escapeHtml(line)}</p>`;
       })
       .join("");
@@ -348,8 +352,7 @@ const renderBlogPosts = (filter = activeFilter) => {
       : blogPosts.filter((post) => post.category === filter);
 
   if (filtered.length === 0) {
-    const label =
-      filter === "artigo" ? "Artigos & Dicas" : "Diário de Bordo";
+    const label = filter === "artigo" ? "Artigos & Dicas" : "Diário de Bordo";
     renderEmptyState(
       `Ainda não há publicações em ${label}`,
       "Novos conteúdos desta categoria serão adicionados em breve pela nossa equipe.",
