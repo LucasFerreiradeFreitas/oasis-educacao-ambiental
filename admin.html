@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin | Oásis Educação Ambiental</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/png" href="./imgs/logo-oasis.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+
+<body>
+  <!-- ==================== TELA DE LOGIN ==================== -->
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <img src="./imgs/logo-oasis.png" alt="Logo Oásis Educação Ambiental" class="login-logo" />
+      <h1>Painel Administrativo</h1>
+      <p>Entre com seu e-mail e senha para publicar no Diário de Bordo e Blog.</p>
+
+      <form id="login-form" class="admin-form">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+
+        <p class="form-feedback" id="login-feedback" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+          Entrar no Painel
+        </button>
+      </form>
+
+      <a href="./index.html" class="back-link">← Voltar para o site</a>
+    </div>
+  </section>
+
+  <!-- ==================== PAINEL LOGADO ==================== -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <header class="admin-header">
+      <div class="container admin-header-inner">
+        <div class="admin-brand">
+          <img src="./imgs/logo-oasis.png" alt="Oásis Educação Ambiental" class="admin-logo" />
+          <div>
+            <strong>Painel Oásis</strong>
+            <small id="admin-user-email">Administrador</small>
+          </div>
+        </div>
+
+        <div class="admin-header-actions">
+          <a href="./index.html#diario" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+            Ver Site
+          </a>
+          <button type="button" class="btn btn-accent btn-sm" id="logout-btn">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Formulário de Criação / Edição -->
+      <section class="panel-card">
+        <div class="panel-card-header">
+          <h2 id="form-heading">Nova Publicação</h2>
+          <button type="button" class="btn btn-ghost-dark btn-sm" id="cancel-edit-btn" hidden>
+            Cancelar edição
+          </button>
+        </div>
+
+        <form id="post-form" class="admin-form">
+          <input type="hidden" id="post-id" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="post-category">Categoria</label>
+              <select id="post-category" required>
+                <option value="diario">Diário de Bordo</option>
+                <option value="artigo">Artigos &amp; Dicas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="post-date">Data exibida no card</label>
+              <input type="text" id="post-date" placeholder="Ex.: Dezembro 2026" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="post-title">Título da publicação</label>
+            <input type="text" id="post-title" placeholder="Ex.: Manhã de trilha e plantio no Sítio Banguê" required />
+          </div>
+
+          <div class="form-group">
+            <label for="post-author">Autor / Responsável</label>
+            <input type="text" id="post-author" placeholder="Ex.: Equipe de Monitores Oásis" required />
+          </div>
+
+          <div class="form-group">
+            <label for="post-image-file">Foto de capa (enviar do celular ou computador)</label>
+            <input type="file" id="post-image-file" accept="image/*" />
+            <small class="field-hint">
+              Ou cole o link de uma imagem já hospedada abaixo (opcional se enviar arquivo).
+            </small>
+            <input type="url" id="post-image-url" placeholder="https://..." />
+            <div class="image-preview-wrap" id="image-preview-wrap" hidden>
+              <img src="" alt="Pré-visualização da capa" id="image-preview" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="post-excerpt">Resumo curto (aparece no card da página inicial)</label>
+            <textarea id="post-excerpt" rows="2" placeholder="Escreva 1 ou 2 frases resumindo a atividade ou artigo..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="post-content">Texto completo</label>
+            <textarea id="post-content" rows="7" placeholder="Escreva o conteúdo completo aqui. Separe os parágrafos pulando uma linha." required></textarea>
+          </div>
+
+          <p class="form-feedback" id="post-feedback" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-full" id="save-post-btn">
+            Publicar no Site
+          </button>
+        </form>
+      </section>
+
+      <!-- Lista de Publicações -->
+      <section class="panel-card">
+        <div class="panel-card-header">
+          <h2>Publicações no Ar</h2>
+          <span class="count-pill" id="posts-count">0 posts</span>
+        </div>
+
+        <div class="posts-list" id="admin-posts-list">
+          <p class="empty-state">Carregando publicações...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Supabase SDK + Configuração + Lógica do Admin -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+
+</html>

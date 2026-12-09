@@ -1,0 +1,455 @@
+/* =========================================================
+   PAINEL ADMIN — OÁSIS EDUCAÇÃO AMBIENTAL
+   ========================================================= */
+
+:root {
+  --forest: #174f28;
+  --forest-dark: #103a1d;
+  --nature: #368c36;
+  --soft-green: #b6cc79;
+  --cream: #f7f4df;
+  --cream-light: #fcfbf2;
+  --yellow: #e6b83f;
+  --yellow-hover: #d4a52c;
+  --danger: #b92b27;
+  --danger-bg: #fdecec;
+
+  --text-main: #1e3323;
+  --text-muted: #4d6252;
+  --white: #ffffff;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 8px 24px rgba(23, 79, 40, 0.08);
+  --shadow-md: 0 16px 38px rgba(23, 79, 40, 0.14);
+  --transition: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  background-color: var(--cream);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--forest);
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin-inline: auto;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    opacity var(--transition);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.84rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--forest);
+  color: var(--white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--nature);
+}
+
+.btn-accent {
+  background-color: var(--yellow);
+  color: var(--forest-dark);
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--yellow-hover);
+}
+
+.btn-outline-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--white);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-ghost-dark {
+  background: rgba(23, 79, 40, 0.08);
+  color: var(--forest);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* ==================== LOGIN ==================== */
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--forest-dark) 0%,
+    var(--forest) 55%,
+    var(--nature) 100%
+  );
+}
+
+.login-card {
+  width: min(440px, 100%);
+  background: var(--cream-light);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.login-logo {
+  height: 78px;
+  margin: 0 auto 1rem;
+  object-fit: contain;
+}
+
+.login-card h1 {
+  font-size: 1.55rem;
+  margin-bottom: 0.4rem;
+}
+
+.login-card > p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.login-card .admin-form {
+  text-align: left;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1.35rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.back-link:hover {
+  color: var(--nature);
+}
+
+/* ==================== HEADER ADMIN ==================== */
+.admin-header {
+  background: var(--forest);
+  color: var(--white);
+  padding: 0.9rem 0;
+  box-shadow: 0 8px 24px rgba(16, 58, 29, 0.2);
+}
+
+.admin-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.admin-logo {
+  height: 52px;
+  width: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+}
+
+.admin-brand strong {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.08rem;
+}
+
+.admin-brand small {
+  color: var(--soft-green);
+  font-size: 0.82rem;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* ==================== LAYOUT PRINCIPAL ==================== */
+.admin-main {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  padding: 2rem 0 3.5rem;
+  align-items: start;
+}
+
+.panel-card {
+  background: var(--cream-light);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(182, 204, 121, 0.5);
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(23, 79, 40, 0.1);
+}
+
+.panel-card-header h2 {
+  font-size: 1.25rem;
+}
+
+.count-pill {
+  background: rgba(182, 204, 121, 0.45);
+  color: var(--forest);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ==================== FORMULÁRIO ==================== */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: inherit;
+  font-size: 0.94rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(23, 79, 40, 0.22);
+  background: var(--white);
+  color: var(--text-main);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--nature);
+  box-shadow: 0 0 0 3px rgba(54, 140, 54, 0.16);
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.image-preview-wrap {
+  margin-top: 0.5rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  max-height: 200px;
+  border: 1px solid rgba(23, 79, 40, 0.15);
+}
+
+.image-preview-wrap img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.form-feedback {
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+}
+
+.form-feedback.is-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.form-feedback.is-success {
+  background: rgba(54, 140, 54, 0.14);
+  color: var(--forest);
+}
+
+/* ==================== LISTA DE POSTS ==================== */
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  padding: 1.5rem 0;
+}
+
+.post-item {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: var(--white);
+  border: 1px solid rgba(23, 79, 40, 0.12);
+}
+
+.post-item-thumb {
+  width: 82px;
+  height: 82px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.post-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-item-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  background: rgba(182, 204, 121, 0.45);
+  color: var(--forest);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.3rem;
+}
+
+.post-item-info h3 {
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
+}
+
+.post-item-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.post-item-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .admin-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .post-item {
+    flex-direction: column;
+  }
+
+  .post-item-thumb {
+    width: 100%;
+    height: 150px;
+  }
+}
