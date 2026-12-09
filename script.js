@@ -1,8 +1,11 @@
 /* =========================================================
    OÁSIS EDUCAÇÃO AMBIENTAL — INTERATIVIDADE (ES6+)
+   Integrado ao Supabase para o Blog & Diário de Bordo
    ========================================================= */
 
 const WHATSAPP_NUMBER = "5581993598095";
+const DEFAULT_COVER =
+  "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80";
 
 /* ---------- Dados das Atividades ---------- */
 const ACTIVITIES_DATA = {
@@ -56,70 +59,8 @@ const ACTIVITIES_DATA = {
   },
 };
 
-/* =========================================================
-   BLOG & DIÁRIO DE BORDO
-   Para adicionar uma nova postagem ou relato dos monitores,
-   basta copiar um bloco abaixo e preencher os campos!
-   - category: "diario" (Diário de Bordo) ou "artigo" (Artigos & Dicas)
-   ========================================================= */
-const BLOG_POSTS = [
-  {
-    id: "diario-sitio-bangue",
-    category: "diario",
-    categoryLabel: "Diário de Bordo",
-    date: "Dezembro 2026",
-    author: "Equipe de Monitores Oásis",
-    title: "Manhã de trilha, plantio e descobertas no Sítio Banguê",
-    excerpt:
-      "Veja como nossos monitores conduziram mais uma turma escolar pela Mata Atlântica, unindo observação da flora e oficina de mudas.",
-    image:
-      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Crianças e monitores em atividade de plantio na natureza",
-    content: [
-      "Começamos a manhã recebendo os estudantes com uma roda de acolhimento sobre o que cada um entende por natureza e preservação. Antes mesmo de entrar na trilha, as crianças já estavam curiosas sobre as folhas, insetos e sons da mata.",
-      "Durante a caminhada guiada, nossos monitores mostraram na prática o papel da serrapilheira na proteção do solo e como cada espécie contribui para o equilíbrio da Mata Atlântica.",
-      "Para fechar a vivência, cada aluno colocou a mão na terra na oficina de plantio em vasinhos, levando para casa não só uma muda, mas o compromisso de cuidar dela com a família.",
-    ],
-  },
-  {
-    id: "diario-gincana-escola",
-    category: "diario",
-    categoryLabel: "Diário de Bordo",
-    date: "Novembro 2026",
-    author: "Prof. Ivson Lima e Monitores",
-    title: "Gincana Ecológica no pátio: quando aprender vira festa",
-    excerpt:
-      "Levamos o Tabuleiro Humano e a Corrida de Saco Sustentável para o pátio de uma escola parceira em Recife e o engajamento surpreendeu.",
-    image:
-      "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Crianças participando de gincana educativa ao ar livre",
-    content: [
-      "Um dos momentos mais marcantes do nosso trabalho itinerante é transformar o próprio pátio da escola em um grande circuito de aprendizado prático.",
-      "Após aplicarmos a pesquisa pré-gincana sobre uso de plásticos e coleta seletiva, dividimos as turmas entre o Tabuleiro Humano, Argolas ao Alvo e a Corrida de Saco Sustentável.",
-      "O resultado? Em poucas horas, alunos que antes confundiam as cores das lixeiras passaram a explicar uns aos outros por que reduzir o lixo faz diferença dentro de casa.",
-    ],
-  },
-  {
-    id: "artigo-lei-educacao-ambiental",
-    category: "artigo",
-    categoryLabel: "Artigos & Dicas",
-    date: "Outubro 2026",
-    author: "Prof. Ivson Lima • Biólogo (UFRPE)",
-    title:
-      "Lei nº 9.795/1999: como aplicar a Educação Ambiental na prática escolar",
-    excerpt:
-      "Entenda por que a legislação exige Educação Ambiental em todos os níveis e como sair da teoria para gerar mudança real de atitude.",
-    image:
-      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
-    imageAlt:
-      "Floresta verde iluminada pelo sol representando educação ambiental",
-    content: [
-      "A Lei nº 9.795/1999 estabelece que a Educação Ambiental é um componente essencial e permanente da educação nacional, devendo estar presente em todos os níveis de ensino.",
-      "No entanto, estudos em Neurociência mostram que o cérebro infantil retém muito mais quando há emoção, movimento e experiência concreta envolvidos no aprendizado.",
-      "Ao combinar ciência, jogos cooperativos e contato real com o meio ambiente, a escola cumpre seu papel pedagógico com excelência e conquista o reconhecimento das famílias.",
-    ],
-  },
-];
+let blogPosts = [];
+let activeFilter = "todos";
 
 /* ---------- Elementos do DOM ---------- */
 const header = document.getElementById("site-header");
@@ -152,6 +93,13 @@ const formatSelect = document.getElementById("input-format");
 const currentYearEl = document.getElementById("current-year");
 
 let currentActivityPreset = "Visitação em Escola";
+
+const escapeHtml = (str = "") =>
+  String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 
 /* ---------- Ano automático no rodapé ---------- */
 if (currentYearEl) {
@@ -220,7 +168,7 @@ const openActivityDetails = (activityKey) => {
   activityModalTitle.textContent = data.title;
   activityModalDesc.textContent = data.description;
   activityModalList.innerHTML = data.items
-    .map((item) => `<li>${item}</li>`)
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join("");
 
   currentActivityPreset = data.preset;
@@ -241,9 +189,26 @@ activityModalCta?.addEventListener("click", () => {
   openModal(budgetModal);
 });
 
-/* ---------- Blog & Diário de Bordo ---------- */
+/* ---------- Blog & Diário de Bordo (100% via Supabase) ---------- */
+const normalizeSupabasePost = (row) => ({
+  id: String(row.id),
+  category: row.category === "artigo" ? "artigo" : "diario",
+  categoryLabel:
+    row.category === "artigo" ? "Artigos & Dicas" : "Diário de Bordo",
+  date: row.date_label,
+  author: row.author,
+  title: row.title,
+  excerpt: row.excerpt,
+  image: row.image_url || DEFAULT_COVER,
+  imageAlt: row.title,
+  content: String(row.content || "")
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean),
+});
+
 const openBlogPost = (postId) => {
-  const post = BLOG_POSTS.find((item) => item.id === postId);
+  const post = blogPosts.find((item) => String(item.id) === String(postId));
   if (!post) return;
 
   blogModalImg.src = post.image;
@@ -253,33 +218,68 @@ const openBlogPost = (postId) => {
   blogModalTitle.textContent = post.title;
   blogModalAuthor.textContent = `Por ${post.author}`;
   blogModalBody.innerHTML = post.content
-    .map((paragraph) => `<p>${paragraph}</p>`)
+    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
     .join("");
 
   openModal(blogModal);
 };
 
-const renderBlogPosts = (filter = "todos") => {
+const renderEmptyState = (title, message) => {
   if (!blogGrid) return;
+  blogGrid.innerHTML = `
+    <div class="blog-empty-state">
+      <span class="blog-empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22V11" stroke-linecap="round" />
+          <path d="M12 13C12 8.5 8.5 5.5 4 5.5c0 4.5 3.5 7.5 8 7.5Z" />
+          <path d="M12 11c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Z" />
+        </svg>
+      </span>
+      <h3>${escapeHtml(title)}</h3>
+      <p>${escapeHtml(message)}</p>
+    </div>
+  `;
+};
+
+const renderBlogPosts = (filter = activeFilter) => {
+  if (!blogGrid) return;
+  activeFilter = filter;
+
+  if (blogPosts.length === 0) {
+    renderEmptyState(
+      "Em breve novas publicações por aqui!",
+      "Estamos preparando relatos das nossas vivências de campo, bastidores dos monitores e artigos sobre Educação Ambiental. Volte em breve para acompanhar.",
+    );
+    return;
+  }
 
   const filtered =
     filter === "todos"
-      ? BLOG_POSTS
-      : BLOG_POSTS.filter((post) => post.category === filter);
+      ? blogPosts
+      : blogPosts.filter((post) => post.category === filter);
+
+  if (filtered.length === 0) {
+    const label = filter === "artigo" ? "Artigos & Dicas" : "Diário de Bordo";
+    renderEmptyState(
+      `Ainda não há publicações em ${label}`,
+      "Novos conteúdos desta categoria serão adicionados em breve pela nossa equipe.",
+    );
+    return;
+  }
 
   blogGrid.innerHTML = filtered
     .map(
       (post) => `
       <article class="blog-card">
         <div class="blog-card-media">
-          <img src="${post.image}" alt="${post.imageAlt}" loading="lazy" />
-          <span class="blog-badge">${post.categoryLabel}</span>
+          <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt)}" loading="lazy" />
+          <span class="blog-badge">${escapeHtml(post.categoryLabel)}</span>
         </div>
         <div class="blog-card-body">
-          <p class="blog-meta">${post.date} • ${post.author}</p>
-          <h3>${post.title}</h3>
-          <p>${post.excerpt}</p>
-          <button type="button" class="blog-read-btn js-open-post" data-post-id="${post.id}">
+          <p class="blog-meta">${escapeHtml(post.date)} • ${escapeHtml(post.author)}</p>
+          <h3>${escapeHtml(post.title)}</h3>
+          <p>${escapeHtml(post.excerpt)}</p>
+          <button type="button" class="blog-read-btn js-open-post" data-post-id="${escapeHtml(post.id)}">
             <span>Ler completo</span>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 10h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
@@ -296,6 +296,37 @@ const renderBlogPosts = (filter = "todos") => {
   });
 };
 
+const loadBlogPostsFromSupabase = async () => {
+  if (!blogGrid) return;
+
+  if (!window.supabaseClient) {
+    renderEmptyState(
+      "Em breve novas publicações por aqui!",
+      "Estamos preparando relatos das nossas vivências de campo e artigos sobre Educação Ambiental.",
+    );
+    return;
+  }
+
+  blogGrid.innerHTML =
+    '<p class="blog-loading-state">Carregando publicações...</p>';
+
+  try {
+    const { data, error } = await window.supabaseClient
+      .from("posts")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    blogPosts = Array.isArray(data) ? data.map(normalizeSupabasePost) : [];
+  } catch (err) {
+    console.error("Erro ao carregar posts do Supabase:", err);
+    blogPosts = [];
+  }
+
+  renderBlogPosts(activeFilter);
+};
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((btn) => {
@@ -308,7 +339,7 @@ filterButtons.forEach((button) => {
   });
 });
 
-renderBlogPosts("todos");
+loadBlogPostsFromSupabase();
 
 document.querySelector(".js-blog-to-budget")?.addEventListener("click", () => {
   closeAllModals();
